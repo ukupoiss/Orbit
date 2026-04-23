@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar System Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- Speed controls (top center) -->
+  <div id="top-controls">
+    <button id="btn-slow-down" class="ctrl-btn" title="Slow Down">&#9664;&#9664;</button>
+    <button id="btn-pause" class="ctrl-btn" title="Pause/Resume">&#9646;&#9646;</button>
+    <button id="btn-speed-up" class="ctrl-btn" title="Speed Up">&#9654;&#9654;</button>
+    <span id="speed-label">Speed: <span id="speed-value">1x</span></span>
+    <button id="btn-reset-camera" class="ctrl-btn secondary" title="Reset Camera">&#8635;</button>
+  </div>
+
+  <!-- Sidebar (left) -->
+  <div id="sidebar">
+    <div id="sidebar-header">
+      <h1>Solar System</h1>
+      <button id="btn-add-planet" class="btn-primary">+ Add Planet</button>
+    </div>
+    <div id="planet-list"></div>
+  </div>
+
+  <!-- Hover tooltip -->
+  <div id="tooltip">
+    <div id="tooltip-name"></div>
+    <div id="tooltip-type"></div>
+    <div id="tooltip-size"></div>
+    <div id="tooltip-distance"></div>
+  </div>
+
+  <!-- Modal for add/edit -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <div id="modal-header">
+        <h3 id="modal-title">Add Planet</h3>
+        <button id="modal-close" class="icon-btn">&#10005;</button>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-footer">
+        <button id="btn-modal-cancel" class="btn-secondary">Cancel</button>
+        <button id="btn-modal-save" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
