@@ -251,8 +251,8 @@ export class UI {
       this._buildField('f-name', 'Name', 'text', { value: p.name ?? 'New Planet', placeholder: 'Planet name' }),
       this._buildField('f-radius', 'Size (radius)', 'range', { min: 0.1, max: 8, step: 0.1, value: p.radius ?? 1 }),
       this._buildField('f-color', 'Colour', 'color', { value: p.color ?? '#88aaff' }),
-      this._buildField('f-distance', 'Distance from Sun', 'range', { min: 3, max: 200, step: 1, value: p.distance ?? 30 }),
-      this._buildField('f-period', 'Orbit period (Earth years)', 'range', { min: 0.05, max: 500, step: 0.05, value: p.orbitPeriod ?? 1 }),
+      this._buildField('f-distance', 'Distance from Sun', 'range', { min: 6, max: 200, step: 1, value: p.distance ?? 30 }),
+      this._buildField('f-period', 'Orbital Speed (yr/orbit, lower = faster)', 'range', { min: 0.05, max: 500, step: 0.05, value: p.orbitPeriod ?? 1 }),
     );
     return frag;
   }
@@ -265,7 +265,7 @@ export class UI {
       this._buildField('f-radius', 'Size (radius)', 'range', { min: 0.05, max: 2, step: 0.05, value: m.radius ?? 0.2 }),
       this._buildField('f-color', 'Colour', 'color', { value: m.color ?? '#aaaaaa' }),
       this._buildField('f-distance', 'Distance from planet', 'range', { min: 1.2, max: 30, step: 0.1, value: m.distance ?? 3 }),
-      this._buildField('f-period', 'Orbit period (Earth days)', 'range', { min: 0.5, max: 1000, step: 0.5, value: m.orbitPeriod ?? 27 }),
+      this._buildField('f-period', 'Orbital Speed (days/orbit, lower = faster)', 'range', { min: 0.5, max: 1000, step: 0.5, value: m.orbitPeriod ?? 27 }),
     );
     return frag;
   }

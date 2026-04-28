@@ -67,7 +67,8 @@ export class Planet {
     const geo = new THREE.SphereGeometry(this.radius, 32, 32);
     const mat = new THREE.MeshPhongMaterial({
       color: new THREE.Color(this.color),
-      shininess: 30,
+      emissive: new THREE.Color(this.color).multiplyScalar(0.18),
+      shininess: 60,
     });
 
     if (this.textureName) {
@@ -178,6 +179,7 @@ export class Planet {
     if (cfg.color !== undefined) {
       this.color = cfg.color;
       this.mesh.material.color.set(this.color);
+      this.mesh.material.emissive.copy(new THREE.Color(this.color).multiplyScalar(0.18));
       this.orbitLine.material.color.set(this.color);
     }
 
@@ -226,8 +228,9 @@ export class Planet {
   }
 
   setHighlight(on) {
-    this.mesh.material.emissive.set(on ? 0x1a1a1a : 0x000000);
-    if (this.orbitLine) this.orbitLine.material.opacity = on ? 0.7 : 0.3;
+    const base = new THREE.Color(this.color).multiplyScalar(0.18);
+    this.mesh.material.emissive.copy(on ? base.addScalar(0.12) : base);
+    if (this.orbitLine) this.orbitLine.material.opacity = on ? 0.75 : 0.3;
   }
 
   dispose() {

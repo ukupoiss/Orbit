@@ -118,8 +118,8 @@ export class SolarSystem {
   }
 
   _createLights() {
-    // Sun emits light
-    const sunLight = new THREE.PointLight(0xfff4e0, 2.5, 2000, 0.5);
+    // Sun — no decay so outer planets receive the same light as inner ones
+    const sunLight = new THREE.PointLight(0xfff4e0, 3.5, 0, 0);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width  = 2048;
     sunLight.shadow.mapSize.height = 2048;
@@ -127,8 +127,11 @@ export class SolarSystem {
     sunLight.shadow.camera.far    = 2000;
     this.scene.add(sunLight);
 
-    // Low ambient so far sides of planets stay faintly visible
-    this.scene.add(new THREE.AmbientLight(0x111133, 0.8));
+    // Ambient — brighter so the shadowed half of every planet is clearly visible
+    this.scene.add(new THREE.AmbientLight(0x445577, 2.2));
+
+    // Hemisphere fill — warm ground / cool sky tones give depth without washing out colours
+    this.scene.add(new THREE.HemisphereLight(0x88aacc, 0x553322, 0.8));
   }
 
   // ── Animation ──────────────────────────────────────────────

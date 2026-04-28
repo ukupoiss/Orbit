@@ -51,7 +51,8 @@ export class Moon {
     const geo = new THREE.SphereGeometry(this.radius, 20, 20);
     const mat = new THREE.MeshPhongMaterial({
       color: new THREE.Color(this.color),
-      shininess: 20,
+      emissive: new THREE.Color(this.color).multiplyScalar(0.18),
+      shininess: 40,
     });
 
     if (this.textureName) {
@@ -135,6 +136,7 @@ export class Moon {
     if (cfg.color     !== undefined) {
       this.color = cfg.color;
       this.mesh.material.color.set(this.color);
+      this.mesh.material.emissive.copy(new THREE.Color(this.color).multiplyScalar(0.18));
       this.orbitLine.material.color.set(this.color);
     }
     if (cfg.radius    !== undefined) {
@@ -153,7 +155,8 @@ export class Moon {
   }
 
   setHighlight(on) {
-    this.mesh.material.emissive.set(on ? 0x222222 : 0x000000);
+    const base = new THREE.Color(this.color).multiplyScalar(0.18);
+    this.mesh.material.emissive.copy(on ? base.addScalar(0.12) : base);
     if (this.orbitLine) {
       this.orbitLine.material.opacity = on ? 0.7 : 0.25;
     }
